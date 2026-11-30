@@ -46,10 +46,11 @@ INVINCIBILITY_DISP_COORDS = (FONT_X, FONT_Y_TOP + 2*FONT_SPACING)
 SCREEN_INFO = {
     "Start": {
         "HelpTitle": ["ASTEROIDS", (0,0), (0,0), (-310, -250)],
-        "Start": ["Start", (200, 80), (0, -50), (35, 15)],
+        "Start": ["Start", (160, 80), (0, -50), (15, 15)],
         "Controls": ["Controls", (200, 80), (0, 50), (15, 20)],
-        "Help": ["Press ""ENTER/RETURN"" to confirm", (0,0), (0,0), (-220, 110)],
-        "Help2": ["Press ""W/S"" to navigate", (0,0), (0,0), (-145, 140)]
+        "Exit": ["Exit", (110, 80), (0, 150), (15, 20)],
+        "Help": ["Press ""ENTER/RETURN"" to confirm", (0,0), (0,0), (-220, 220)],
+        "Help2": ["Press ""W/S"" to navigate", (0,0), (0,0), (-145, 260)]
     },
     "Pause": {
         "HelpNone": ["Pause", (0,0), (0,0), (0,0)],
@@ -69,16 +70,24 @@ SCREEN_INFO = {
         "DrawHelpNavigateKey": ["W/S", (0,0), (0,0), (125, -150)],
         "DrawHelpPause": ["Pause Game", (0,0), (0,0), (-325, -100)],
         "DrawHelpPauseKey": ["P", (0,0), (0,0), (125, -100)],
+        "DrawHelpExit": ["Exit Game", (0,0), (0,0), (-325, -50)],
+        "DrawHelpExitKey": ["ESC", (0,0), (0,0), (125, -50)],
 
-        "DrawHelpGameplayKeybinds": ["Gameplay Keybinds", (0,0), (0,0), (-200, -50)],
-        "DrawHelpMoveForward": ["Move Forward", (0,0), (0,0), (-325, 0)],
-        "DrawHelpMoveForwardKey": ["W", (0,0), (0,0), (125, 0)],
-        "DrawHelpMoveBackward": ["Move Backward", (0,0), (0,0), (-325, 50)],
-        "DrawHelpMoveBackwardKey": ["S", (0,0), (0,0), (125, 50)],
-        "DrawHelpRotateCW": ["Rotate Clockwise", (0,0), (0,0), (-325, 100)],
-        "DrawHelpRotateCWKey": ["D", (0,0), (0,0), (125, 100)],
-        "DrawHelpRotateCCW": ["Rotate Counterclockwise", (0,0), (0,0), (-325, 150)],
-        "DrawHelpRotateCCWKey": ["A", (0,0), (0,0), (125, 150)]
+        "DrawHelpGameplayKeybinds": ["Gameplay Keybinds", (0,0), (0,0), (-200, 0)],
+        "DrawHelpMoveForward": ["Move Forward", (0,0), (0,0), (-325, 50)],
+        "DrawHelpMoveForwardKey": ["W", (0,0), (0,0), (125, 50)],
+        "DrawHelpMoveBackward": ["Move Backward", (0,0), (0,0), (-325, 100)],
+        "DrawHelpMoveBackwardKey": ["S", (0,0), (0,0), (125, 100)],
+        "DrawHelpRotateCW": ["Rotate Clockwise", (0,0), (0,0), (-325, 150)],
+        "DrawHelpRotateCWKey": ["D", (0,0), (0,0), (125, 150)],
+        "DrawHelpRotateCCW": ["Rotate Counterclockwise", (0,0), (0,0), (-325, 200)],
+        "DrawHelpRotateCCWKey": ["A", (0,0), (0,0), (125, 200)]
+    },
+    "Exit": {
+        "HelpNone": ["Exit", (0,0), (0,0), (0,0)],
+        "HelpTitle": ["GAME OVER", (0,0), (0,0), (-330, -220)],
+        "PlayAgain": ["Play Again", (320, 80), (0, 200), (15, 15)],
+        "EndGame": ["Exit Game", (240, 80), (0, 300), (15, 20)]
     }
 }
 

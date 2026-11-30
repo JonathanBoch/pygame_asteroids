@@ -40,11 +40,8 @@ class Menu:
         can_move_up = False
         if current_selection_index < max_index:
             can_move_down = True
-        elif current_selection_index > 0:
+        if current_selection_index > 0:
             can_move_up = True
-
-        y_move = 0
-        x_move = 0
 
         if pygame.key.get_pressed()[pygame.K_s] and can_move_down:
             y_move = self.selectable_boxes[current_selection_index + 1].position_TL[1] - self.currently_selected.position_TL[1]
@@ -52,18 +49,16 @@ class Menu:
 
             can_move_up = True
             self.currently_selected = self.selectable_boxes[current_selection_index + 1]
-            if current_selection_index >= max_index:
-                can_move_down = False
             new_coords = self.move_arrow(current_coords, y_move, x_move)
+
         elif pygame.key.get_pressed()[pygame.K_w] and can_move_up:
             y_move = self.selectable_boxes[current_selection_index - 1].position_TL[1] - self.currently_selected.position_TL[1]
             x_move = self.selectable_boxes[current_selection_index - 1].position_TL[0] - self.currently_selected.position_TL[0]
 
             can_move_down = True
             self.currently_selected = self.selectable_boxes[current_selection_index - 1]
-            if current_selection_index <= 0:
-                can_move_up = False
             new_coords = self.move_arrow(current_coords, y_move, x_move)
+
         return new_coords
 
     def move_arrow(self, coords, y_amount, x_amount) -> tuple[tuple[float]]:
@@ -82,6 +77,4 @@ class Menu:
         keys = pygame.key.get_pressed()
         if keys[key_pressed]:
             return False
-        if keys[pygame.K_ESCAPE]:
-            sys.exit()
         return True
