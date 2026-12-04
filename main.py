@@ -33,7 +33,7 @@ def main():
         want_to_restart = False
         is_playing = True
 
-        chosen_box = Box(SCREEN_INFO["Controls"]["Back"])
+        chosen_box = Box(SCREEN_INFO["Start"]["HelpNone"])
 
         while not started:
             screen.fill("black")
