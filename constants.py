@@ -40,7 +40,11 @@ FONT_COLOR = "white"
 # Gameplay Font Coordinates
 SCORE_DISP_COORDS = (FONT_X, FONT_Y_TOP)
 LIVES_DISP_COORDS = (FONT_X, FONT_Y_TOP + FONT_SPACING)
-INVINCIBILITY_DISP_COORDS = (FONT_X, FONT_Y_TOP + 2*FONT_SPACING)
+TIMER_DISP_COORDS = (FONT_X, FONT_Y_TOP + 2*FONT_SPACING)
+INVINCIBILITY_DISP_COORDS = (FONT_X, FONT_Y_TOP + 3*FONT_SPACING)
+
+EXIT_SCORE_COORDS = ((SCREEN_WIDTH / 2) -80, (SCREEN_HEIGHT / 2) -100)
+EXIT_TIMER_COORDS = ((SCREEN_WIDTH / 2) -220, (SCREEN_HEIGHT / 2) -50)
 
 # Box Information
 SCREEN_INFO = {
@@ -87,7 +91,7 @@ SCREEN_INFO = {
         "HelpNone": ["Exit", (0,0), (0,0), (0,0)],
         "HelpTitle": ["GAME OVER", (0,0), (0,0), (-330, -220)],
         "PlayAgain": ["Play Again", (320, 80), (0, 200), (15, 15)],
-        "EndGame": ["Exit Game", (240, 80), (0, 300), (15, 20)]
+        "EndGame": ["Exit Game", (240, 80), (0, 300), (15, 20)],
     }
 }
 

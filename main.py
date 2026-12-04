@@ -18,6 +18,7 @@ def main():
     pygame.font.init()
     want_to_restart = True
     init_pause = False
+    log_event("game_initialized")
 
     while want_to_restart:
         start_screen = Menu("Start")
@@ -54,7 +55,8 @@ def main():
                 stop_hold_start = True
 
             if pygame.key.get_pressed()[pygame.K_ESCAPE]:
-                sys.exit()
+                started = True
+                want_to_exit = True
 
             pygame.display.flip()
         
@@ -62,7 +64,7 @@ def main():
         dt = 0.0
 
         font = pygame.font.Font(None, REG_FONT_SIZE)
-        score = 0
+        medium_font = pygame.font.Font(None, MED_FONT_SIZE)
 
         updatable = pygame.sprite.Group()
         drawable = pygame.sprite.Group()
@@ -71,6 +73,9 @@ def main():
 
         Player.containers = (updatable, drawable)
         player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+        player.time_played = 0
+        player.score = 0
+
 
         Asteroid.containers = (asteroids, updatable, drawable)
         
@@ -106,6 +111,7 @@ def main():
                 updatable.update(dt)
                 for drawable_item in drawable:
                     drawable_item.draw(screen)
+                player.time_played += dt
 
                 asteroid_loop: Asteroid
                 for asteroid_loop in asteroids:
@@ -115,7 +121,7 @@ def main():
                             pass
                         elif (player.lives <= 1):
                             log_event("player_died")
-                            print(f"Game over!\nScore: {score}")
+                            print(f"Game over!\nScore: {player.score}\nTime Survived: {round(player.time_played, 1)} sec")
                             want_to_exit = True
                         else:
                             player.respawn()
@@ -127,12 +133,13 @@ def main():
                             log_event("asteroid_shot")
                             shot_loop.kill()
                             asteroid_loop.split()
-                            score = int(score + asteroid_loop.score)
+                            player.score = int(player.score + asteroid_loop.score)
 
-                font_surface_score = font.render(f"Score: {score}", None, FONT_COLOR)
+                font_surface_score = font.render(f"Score: {player.score}", None, FONT_COLOR)
                 font_surface_lives = font.render(f"Lives left: {player.lives}", None, FONT_COLOR)
-                screen.blits([(font_surface_score, SCORE_DISP_COORDS), \
-                            (font_surface_lives, LIVES_DISP_COORDS)])
+                font_surface_time_playing = font.render(f"Time: {round(player.time_played, 1)} sec", None, FONT_COLOR)
+                screen.blits([(font_surface_score, SCORE_DISP_COORDS), (font_surface_lives, LIVES_DISP_COORDS), \
+                              (font_surface_time_playing, TIMER_DISP_COORDS)])
 
                 if player.invincibility_timer > 0:
                     font_surface_invincibility = \
@@ -170,12 +177,20 @@ def main():
                     want_to_exit = False
                     want_to_restart = True
                     is_playing = False
+                    log_event("game_restarted")
+                    print("\nNew Game")
                 elif exit_box_choice.name == "Exit Game":
                     paused = False
                     want_to_exit = False
                     want_to_restart = False
                     is_playing = False
-            
+                    log_event("game_exit")
+
+                font_surface_score = medium_font.render(f"Score: {player.score}", None, FONT_COLOR)
+                font_surface_time_playing = \
+                    medium_font.render(f"Time Survived: {round(player.time_played, 1)} sec", None, FONT_COLOR)
+                screen.blits([(font_surface_score, EXIT_SCORE_COORDS), (font_surface_time_playing, EXIT_TIMER_COORDS)])
+
             pygame.display.flip()
 
     sys.exit()

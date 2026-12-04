@@ -26,6 +26,9 @@ class Player(pygame.sprite.Sprite):
         self.move_speed = 0
         self.prev_move_key = None
 
+        self.score = 0
+        self.time_played = 0
+
     # in the Player class
     def triangle(self) -> list[pygame.Vector2]:
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
