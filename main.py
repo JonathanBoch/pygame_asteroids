@@ -27,28 +27,33 @@ def main():
         started = False
         paused = False
         stop_hold_control = True
+        stop_hold_start = True
 
         want_to_exit = False
         want_to_restart = False
         is_playing = True
 
-        chosen_box = start(start_screen, screen)
+        chosen_box = Box(SCREEN_INFO["Controls"]["Back"])
 
         while not started:
-            if chosen_box.name == "Start":
-                started = True
+            screen.fill("black")
+                
+            if (chosen_box.name == "StartScreen") or (chosen_box.name == "Back"):
+                chosen_box = start(start_screen, screen, stop_hold_start)
+                if stop_hold_start and (not pygame.key.get_pressed()[pygame.K_RETURN]):
+                    stop_hold_start = False
+                stop_hold_control = True
 
+            elif chosen_box.name == "Start":
+                started = True
+            
             elif chosen_box.name == "Controls":
-                screen.fill("black")
                 chosen_box = controls(control_screen, screen, stop_hold_control)
                 if stop_hold_control and (not pygame.key.get_pressed()[pygame.K_RETURN]):
                     stop_hold_control = False
+                stop_hold_start = True
 
-            elif chosen_box.name == "Back":
-                chosen_box = start(start_screen, screen)
-                stop_hold_control = True
-
-            elif chosen_box.name == "Exit":
+            if pygame.key.get_pressed()[pygame.K_ESCAPE]:
                 sys.exit()
 
             pygame.display.flip()

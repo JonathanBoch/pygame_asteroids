@@ -3,47 +3,46 @@ from constants import *
 from menus import Menu
 from boxes import Box
 
-def start(start_screen: Menu, screen) -> Box:
+def start(start_screen: Menu, screen, stop_hold=False) -> Box:
+    empty_box = Box(SCREEN_INFO["Start"]["HelpNone"])
+
     title_text = Box(SCREEN_INFO["Start"]["HelpTitle"])
     start_box = Box(SCREEN_INFO["Start"]["Start"])
     controls_box = Box(SCREEN_INFO["Start"]["Controls"])
-    exit_box = Box(SCREEN_INFO["Start"]["Exit"])
+    
     help_text = Box(SCREEN_INFO["Start"]["Help"])
     help2_text = Box(SCREEN_INFO["Start"]["Help2"])
 
-    start_screen.currently_selected = start_screen.selectable_boxes[0]
+    regular_font = pygame.font.Font(None, REG_FONT_SIZE)
+    medium_font = pygame.font.Font(None, MED_FONT_SIZE)
+    large_font = pygame.font.Font(None, LARGE_FONT_SIZE)
+    title_font = pygame.font.Font(None, TITLE_FONT_SIZE)
 
-    arrow_coords = start_screen.init_arrow(start_box)
+    start_screen.draw(title_text, title_font, screen)
+    start_screen.draw(start_box, large_font, screen, LINE_WIDTH)
+    start_screen.draw(controls_box, medium_font, screen, LINE_WIDTH)
+
+    start_screen.draw(help_text, regular_font, screen)
+    start_screen.draw(help2_text, regular_font, screen)
+
+    arrow_coords = start_screen.init_arrow(start_screen.currently_selected)
+    arrow_coords = start_screen.check_move_arrow(arrow_coords)
+    pygame.draw.polygon(screen, LINE_COLOR, arrow_coords, LINE_WIDTH)
 
     selected_smth = False
 
-    while not selected_smth:
-        screen.fill("black")
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            return
+        if event.type == pygame.KEYDOWN:
+            selected_smth = not start_screen.on_static_screen()
 
-        regular_font = pygame.font.Font(None, REG_FONT_SIZE)
-        medium_font = pygame.font.Font(None, MED_FONT_SIZE)
-        large_font = pygame.font.Font(None, LARGE_FONT_SIZE)
-        title_font = pygame.font.Font(None, TITLE_FONT_SIZE)
-
-        start_screen.draw(title_text, title_font, screen)
-        start_screen.draw(start_box, large_font, screen, LINE_WIDTH)
-        start_screen.draw(controls_box, medium_font, screen, LINE_WIDTH)
-        start_screen.draw(exit_box, medium_font, screen, LINE_WIDTH)
-        start_screen.draw(help_text, regular_font, screen)
-        start_screen.draw(help2_text, regular_font, screen)
-        
-        arrow_coords = start_screen.check_move_arrow(arrow_coords)
-        pygame.draw.polygon(screen, LINE_COLOR, arrow_coords, LINE_WIDTH)
-
-        pygame.display.flip()
-
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                return
-            if event.type == pygame.KEYDOWN:
-                selected_smth = not start_screen.on_static_screen()
-
-    return start_screen.currently_selected
+    if not stop_hold:
+        selected_smth = not start_screen.on_static_screen()
+    
+    if selected_smth:
+        return start_screen.currently_selected
+    return empty_box
 
 def pause(pause_screen: Menu, screen, stop_hold=False) -> bool:
     empty_box = Box(SCREEN_INFO["Pause"]["HelpNone"])

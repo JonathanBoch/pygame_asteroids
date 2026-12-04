@@ -45,12 +45,12 @@ INVINCIBILITY_DISP_COORDS = (FONT_X, FONT_Y_TOP + 2*FONT_SPACING)
 # Box Information
 SCREEN_INFO = {
     "Start": {
+        "HelpNone": ["StartScreen", (0,0), (0,0), (0,0)],
         "HelpTitle": ["ASTEROIDS", (0,0), (0,0), (-310, -250)],
         "Start": ["Start", (160, 80), (0, -50), (15, 15)],
         "Controls": ["Controls", (200, 80), (0, 50), (15, 20)],
-        "Exit": ["Exit", (110, 80), (0, 150), (15, 20)],
-        "Help": ["Press ""ENTER/RETURN"" to confirm", (0,0), (0,0), (-220, 220)],
-        "Help2": ["Press ""W/S"" to navigate", (0,0), (0,0), (-145, 260)]
+        "Help": ["Press ""ENTER/RETURN"" to confirm", (0,0), (0,0), (-220, 110)],
+        "Help2": ["Press ""W/S"" to navigate", (0,0), (0,0), (-145, 150)]
     },
     "Pause": {
         "HelpNone": ["Pause", (0,0), (0,0), (0,0)],
