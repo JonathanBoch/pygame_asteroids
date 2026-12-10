@@ -146,29 +146,30 @@ def main():
                         font.render(f"Invincibility: {round(player.invincibility_timer, 1)}", None, FONT_COLOR)
                     screen.blit(font_surface_invincibility, INVINCIBILITY_DISP_COORDS)
             
-            else: # if paused, draws game objects transparently
+            else: # if on pause/exit screen, draws game objects transparently
                 for drawable_item in drawable:
                     drawable_item.draw(screen, "dark gray")
-                    
-                if (chosen_box.name == "Pause") or init_pause:
-                    chosen_box = pause(pause_screen, screen, stop_hold_pause)
-                    if stop_hold_pause and (not pygame.key.get_pressed()[pygame.K_RETURN]):
-                        stop_hold_pause = False
-                    stop_hold_control = True
-                    init_pause = False
 
-                elif chosen_box.name == "Resume":
-                    paused = False
-                    stop_hold_pause = True
-                    stop_hold_control = True
+                if not want_to_exit: # exit screen prioritized over pause
+                    if (chosen_box.name == "Pause") or init_pause:
+                        chosen_box = pause(pause_screen, screen, stop_hold_pause)
+                        if stop_hold_pause and (not pygame.key.get_pressed()[pygame.K_RETURN]):
+                            stop_hold_pause = False
+                        stop_hold_control = True
+                        init_pause = False
 
-                elif chosen_box.name == "Controls":
-                    chosen_box = controls(control_screen, screen, stop_hold_control, paused)
-                    if stop_hold_control and (not pygame.key.get_pressed()[pygame.K_RETURN]):
-                        stop_hold_control = False
-                    stop_hold_pause = True
+                    elif chosen_box.name == "Resume":
+                        paused = False
+                        stop_hold_pause = True
+                        stop_hold_control = True
 
-            if want_to_exit:
+                    elif chosen_box.name == "Controls":
+                        chosen_box = controls(control_screen, screen, stop_hold_control, paused)
+                        if stop_hold_control and (not pygame.key.get_pressed()[pygame.K_RETURN]):
+                            stop_hold_control = False
+                        stop_hold_pause = True
+
+            if want_to_exit: # exit screen
                 exit_box_choice = exit(exit_screen, screen)
                 paused = True
 
