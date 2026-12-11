@@ -186,6 +186,7 @@ def main():
                     want_to_restart = False
                     is_playing = False
                     log_event("game_exit")
+                    print("\nThanks For Playing, I Hope You Enjoyed :)\n")
 
                 font_surface_score = medium_font.render(f"Score: {player.score}", None, FONT_COLOR)
                 font_surface_time_playing = \
